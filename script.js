@@ -1,7 +1,7 @@
 // Replace either value with a path to an MP3 you have permission to use.
 const AUDIO_FILES = {
   background: "",
-  dedicated: ""
+  dedicated: "assets/you-and-i.mp3"
 };
 
 const PHOTO_FILES = {
@@ -16,8 +16,6 @@ const statusMessage = document.querySelector("#app-status");
 const soundToggle = document.querySelector("#sound-toggle");
 const backgroundAudio = document.querySelector("#background-audio");
 const dedicatedAudio = document.querySelector("#dedicated-audio");
-const songPlayer = document.querySelector("#song-player");
-const nativePlayer = document.querySelector("#native-player");
 const openedGifts = new Set();
 
 if (AUDIO_FILES.background) backgroundAudio.src = AUDIO_FILES.background;
@@ -52,8 +50,9 @@ function showScreen(id) {
 }
 
 function syncBackgroundControls() {
-  const playing = !backgroundAudio.paused;
-  const label = backgroundAudio.src
+  const musicAudio = backgroundAudio.src ? backgroundAudio : dedicatedAudio.src ? dedicatedAudio : null;
+  const playing = musicAudio !== null && !musicAudio.paused;
+  const label = musicAudio
     ? (playing ? "Turn background music off" : "Turn background music on")
     : "Open the dedicated song player";
   soundToggle.setAttribute("aria-pressed", String(playing));
@@ -61,27 +60,28 @@ function syncBackgroundControls() {
   soundToggle.title = label;
   const letterButton = document.querySelector("#letter-music-button");
   letterButton.setAttribute("aria-pressed", String(playing));
-  letterButton.setAttribute("aria-label", backgroundAudio.src
+  letterButton.setAttribute("aria-label", musicAudio
     ? (playing ? "Pause the music" : "Play the music")
     : "Open the dedicated song player");
 }
 
 async function toggleBackgroundMusic() {
-  if (!backgroundAudio.src) {
+  const musicAudio = backgroundAudio.src ? backgroundAudio : dedicatedAudio.src ? dedicatedAudio : null;
+  if (!musicAudio) {
     markGiftOpened("song");
     showScreen("song-screen");
-    announce("Press play in the song player, or open the official video on YouTube.");
+    announce("Add an MP3 path in AUDIO_FILES to enable music playback.");
     return;
   }
 
-  if (backgroundAudio.paused) {
+  if (musicAudio.paused) {
     try {
-      await backgroundAudio.play();
+      await musicAudio.play();
     } catch (error) {
-      announce(`Background music could not be played: ${error.message}`);
+      announce(`Music could not be played: ${error.message}`);
     }
   } else {
-    backgroundAudio.pause();
+    musicAudio.pause();
   }
 }
 
@@ -90,6 +90,9 @@ document.querySelector("#letter-music-button").addEventListener("click", toggleB
 backgroundAudio.addEventListener("play", syncBackgroundControls);
 backgroundAudio.addEventListener("pause", syncBackgroundControls);
 backgroundAudio.addEventListener("ended", syncBackgroundControls);
+dedicatedAudio.addEventListener("play", syncBackgroundControls);
+dedicatedAudio.addEventListener("pause", syncBackgroundControls);
+dedicatedAudio.addEventListener("ended", syncBackgroundControls);
 
 document.querySelector("#start-button").addEventListener("click", () => showScreen("readiness-screen"));
 document.querySelector("#ready-button").addEventListener("click", () => showScreen("transition-screen"));
@@ -164,8 +167,6 @@ const currentTimeLabel = document.querySelector("#current-time");
 const durationLabel = document.querySelector("#duration-time");
 
 const hasDedicatedFile = Boolean(AUDIO_FILES.dedicated);
-songPlayer.hidden = hasDedicatedFile;
-nativePlayer.hidden = !hasDedicatedFile;
 if (hasDedicatedFile) {
   document.querySelector("#audio-help").hidden = true;
 }
