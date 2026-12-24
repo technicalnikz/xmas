@@ -16,7 +16,7 @@ const statusMessage = document.querySelector("#app-status");
 const soundToggle = document.querySelector("#sound-toggle");
 const backgroundAudio = document.querySelector("#background-audio");
 const dedicatedAudio = document.querySelector("#dedicated-audio");
-const spotifyPlayer = document.querySelector("#spotify-player");
+const songPlayer = document.querySelector("#song-player");
 const nativePlayer = document.querySelector("#native-player");
 const openedGifts = new Set();
 
@@ -53,17 +53,24 @@ function showScreen(id) {
 
 function syncBackgroundControls() {
   const playing = !backgroundAudio.paused;
+  const label = backgroundAudio.src
+    ? (playing ? "Turn background music off" : "Turn background music on")
+    : "Open the dedicated song player";
   soundToggle.setAttribute("aria-pressed", String(playing));
-  soundToggle.setAttribute("aria-label", playing ? "Turn background music off" : "Turn background music on");
-  soundToggle.title = playing ? "Turn background music off" : "Turn background music on";
+  soundToggle.setAttribute("aria-label", label);
+  soundToggle.title = label;
   const letterButton = document.querySelector("#letter-music-button");
   letterButton.setAttribute("aria-pressed", String(playing));
-  letterButton.setAttribute("aria-label", playing ? "Pause the music" : "Play the music");
+  letterButton.setAttribute("aria-label", backgroundAudio.src
+    ? (playing ? "Pause the music" : "Play the music")
+    : "Open the dedicated song player");
 }
 
 async function toggleBackgroundMusic() {
   if (!backgroundAudio.src) {
-    announce("Add an MP3 path to AUDIO_FILES.background in script.js to enable background music.");
+    markGiftOpened("song");
+    showScreen("song-screen");
+    announce("Press play in the song player, or open the official video on YouTube.");
     return;
   }
 
@@ -96,14 +103,19 @@ document.querySelector("#not-yet-button").addEventListener("click", () => {
   document.querySelector("#readiness-message").textContent = "No rush, sweetheart. Your surprise will be right here when you're ready.";
 });
 
+function markGiftOpened(gift) {
+  openedGifts.add(gift);
+  const button = document.querySelector(`[data-gift="${gift}"]`);
+  const label = button.getAttribute("aria-label").replace(/ \(opened\)$/, "");
+  button.classList.add("is-opened");
+  button.setAttribute("aria-label", `${label} (opened)`);
+  document.querySelector("#gift-progress").textContent = `${openedGifts.size} of 3 gifts opened.`;
+}
+
 document.querySelectorAll(".gift-choice").forEach((button) => {
   button.addEventListener("click", () => {
     const gift = button.dataset.gift;
-    openedGifts.add(gift);
-    button.classList.add("is-opened");
-    button.setAttribute("aria-label", `${button.getAttribute("aria-label")} (opened)`);
-    const count = openedGifts.size;
-    document.querySelector("#gift-progress").textContent = `${count} of 3 gifts opened.`;
+    markGiftOpened(gift);
 
     if (gift === "letter") showScreen("letter-screen");
     if (gift === "flowers") showScreen("flowers-screen");
@@ -152,7 +164,7 @@ const currentTimeLabel = document.querySelector("#current-time");
 const durationLabel = document.querySelector("#duration-time");
 
 const hasDedicatedFile = Boolean(AUDIO_FILES.dedicated);
-spotifyPlayer.hidden = hasDedicatedFile;
+songPlayer.hidden = hasDedicatedFile;
 nativePlayer.hidden = !hasDedicatedFile;
 if (hasDedicatedFile) {
   document.querySelector("#audio-help").hidden = true;

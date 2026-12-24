@@ -449,7 +449,7 @@ button:focus-visible, [tabindex]:focus-visible {
 .record-large .vinyl-center { width: 46px; height: 46px; }
 .player-card { width: min(100%, 360px); padding: 1.1rem; text-align: left; }
 .player-card[hidden] { display: none; }
-.spotify-card { width: min(100%, 456px); }
+.song-player { width: min(100%, 520px); }
 .spotify-embed { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; }
 .listen-link { display: inline-block; margin-top: .75rem; color: #efd1a5; font-size: .62rem; text-underline-offset: 3px; }
 .listen-link:hover { color: #ffe6bd; }
