@@ -5,8 +5,8 @@ const AUDIO_FILES = {
 };
 
 const PHOTO_FILES = {
-  letter: "",
-  memoryOne: "",
+  letter: "784080459_1774208970663551_6432036899679839022_n-cutout.png",
+  memoryOne: "784080459_1774208970663551_6432036899679839022_n-cutout.png",
   memoryTwo: "",
   memoryThree: ""
 };
