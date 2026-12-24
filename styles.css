@@ -404,30 +404,18 @@ button:focus-visible, [tabindex]:focus-visible {
 @keyframes record-spin { to { transform: rotate(360deg); } }
 
 .personal-note { max-width: 600px; margin: 1rem auto 1.4rem; color: #fff0d6; font-size: .79rem; line-height: 1.8; text-shadow: 0 2px 12px rgba(18,0,2,.56); }
-.bouquet { position: relative; width: min(300px, 78vw); height: 230px; margin: 1.6rem auto .7rem; animation: bouquet-bloom .8s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes bouquet-bloom { from { opacity: 0; transform: scale(.74); } to { opacity: 1; transform: scale(1); } }
-.bouquet-wrap {
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  width: 195px;
-  height: 136px;
-  clip-path: polygon(5% 0, 95% 0, 65% 100%, 35% 100%);
-  background: linear-gradient(100deg, #a8794e, #d4ae7d 48%, #a5774c);
-  transform: translateX(-50%);
+.flower-photo {
+  display: block;
+  width: min(360px, 78vw);
+  max-height: min(430px, 48vh);
+  margin: 1.2rem auto .7rem;
+  border: 5px solid #fffaf0;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 18px 45px rgba(12, 0, 1, .38);
+  animation: bouquet-bloom .8s cubic-bezier(.2,.8,.2,1) both;
 }
-.bouquet-ribbon { position: absolute; z-index: 2; bottom: 37px; left: 50%; width: 135px; height: 18px; border: 5px solid #941f2b; border-radius: 50%; transform: translateX(-50%) rotate(-3deg); }
-.bouquet-ribbon::after { position: absolute; top: 9px; left: 55px; width: 26px; height: 38px; border-left: 8px solid #a72531; border-radius: 0 0 60% 20%; content: ""; transform: rotate(-13deg); }
-.bouquet-leaves { position: absolute; bottom: 61px; left: 50%; width: 168px; height: 97px; background: repeating-conic-gradient(from 25deg at 50% 100%, transparent 0 8deg, #66774a 9deg 15deg, transparent 16deg 25deg); clip-path: polygon(0 3%, 100% 0, 67% 100%, 33% 100%); transform: translateX(-50%); }
-.rose { position: absolute; z-index: 2; display: block; width: 49px; height: 49px; border: 5px solid #64131e; border-radius: 50%; background: repeating-radial-gradient(circle at 48% 48%, #a8202b 0 4px, #d34847 5px 8px, #831924 9px 11px); box-shadow: 0 4px 10px rgba(30,0,0,.33); animation: petal-float 5s ease-in-out infinite alternate; }
-.rose-one { top: 48px; left: 38%; }
-.rose-two { top: 32px; left: 52%; animation-delay: -.8s; }
-.rose-three { top: 76px; left: 25%; animation-delay: -1.4s; }
-.rose-four { top: 75px; right: 22%; animation-delay: -2s; }
-.rose-five { top: 10px; left: 42%; animation-delay: -2.6s; }
-.baby { position: absolute; z-index: 3; color: #fff1da; font-size: 1.25rem; text-shadow: 0 0 7px #fff3da; animation: petal-float 4s ease-in-out infinite alternate; }
-.baby-one { top: 29px; left: 27%; }.baby-two { top: 13px; right: 30%; }.baby-three { top: 68px; right: 15%; }.baby-four { top: 55px; left: 57%; }
-@keyframes petal-float { to { transform: translateY(-5px) rotate(4deg); } }
+@keyframes bouquet-bloom { from { opacity: 0; transform: scale(.74); } to { opacity: 1; transform: scale(1); } }
 .song-screen .script-title { max-width: 820px; margin-inline: auto; }
 .song-screen .personal-note { margin-top: 1.1rem; }
 .song-scene { display: flex; align-items: center; justify-content: center; gap: clamp(1.2rem, 5vw, 4rem); max-width: 720px; margin: 1.7rem auto 0; padding: clamp(1rem, 4vw, 2rem); border: 1px solid rgba(255, 222, 174, .18); border-radius: 18px; background: linear-gradient(135deg, rgba(99, 38, 27, .7), rgba(46, 9, 9, .78)); box-shadow: 0 20px 55px rgba(12,0,1,.31), inset 0 1px rgba(255,255,255,.07); }
@@ -482,5 +470,5 @@ button:focus-visible, [tabindex]:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
-  .background-art::before, .bouquet, .rose, .baby, .vinyl.is-playing, .screen { animation: none !important; }
+  .background-art::before, .flower-photo, .vinyl.is-playing, .screen { animation: none !important; }
 }
