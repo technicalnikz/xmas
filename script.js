@@ -5,10 +5,7 @@ const AUDIO_FILES = {
 };
 
 const PHOTO_FILES = {
-  letter: "784080459_1774208970663551_6432036899679839022_n-cutout.png",
-  memoryOne: "784080459_1774208970663551_6432036899679839022_n-cutout.png",
-  memoryTwo: "",
-  memoryThree: ""
+  letter: "784080459_1774208970663551_6432036899679839022_n-cutout.png"
 };
 
 const screens = [...document.querySelectorAll(".screen")];
@@ -143,17 +140,7 @@ document.querySelector("#envelope-button").addEventListener("click", (event) => 
   }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
 });
 
-document.querySelector("#show-collage").addEventListener("click", () => {
-  document.querySelector(".bouquet").hidden = true;
-  document.querySelector("#flower-note").hidden = true;
-  document.querySelector("#show-collage").hidden = true;
-  const collage = document.querySelector("#collage-view");
-  collage.hidden = false;
-  collage.querySelector("h3").setAttribute("tabindex", "-1");
-  collage.querySelector("h3").focus({ preventScroll: true });
-});
-
-document.querySelectorAll(".letter-heading, .collage-title").forEach((heading) => {
+document.querySelectorAll(".letter-heading").forEach((heading) => {
   heading.setAttribute("tabindex", "-1");
 });
 
