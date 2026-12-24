@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warm Little Lights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="ornaments" aria-hidden="true"></div>
+
+    <section class="page active" id="page-1">
+      <div class="hero-copy intro">
+        <h1>Warm Little Lights</h1>
+        <p>Little moments, saved just for you</p>
+      </div>
+      <button class="next-button" type="button" data-next="2" aria-label="Open next page"></button>
+      <button class="sound-button" type="button" aria-label="Toggle sound">
+        <span class="sound-wave"></span>
+      </button>
+    </section>
+
+    <section class="page" id="page-2">
+      <div class="letter-page">
+        <h2 class="letter-mark">A</h2>
+        <div class="polaroid"></div>
+      </div>
+      <button class="next-button" type="button" data-next="3" aria-label="Open next page"></button>
+      <button class="sound-button" type="button" aria-label="Toggle sound">
+        <span class="sound-wave"></span>
+      </button>
+    </section>
+
+    <section class="page" id="page-3">
+      <div class="hero-copy">
+        <h1>Merry Christmas, My Love</h1>
+        <p>Little holiday moments, saved just for you</p>
+      </div>
+      <div class="gifts" role="group" aria-label="Choose a gift">
+        <button class="gift gift-one" type="button" aria-label="Open first gift"><span class="gift-box"></span></button>
+        <button class="gift gift-two" type="button" aria-label="Open second gift"><span class="gift-box"></span></button>
+        <button class="gift gift-three" type="button" aria-label="Open third gift"><span class="gift-box"></span></button>
+      </div>
+      <button class="choose-button" type="button">Pick one to get started</button>
+      <button class="sound-button" type="button" aria-label="Toggle sound">
+        <span class="sound-wave"></span>
+      </button>
+    </section>
+
+    <section class="page" id="page-4">
+      <div class="reveal-card">
+        <span class="seal">♥</span>
+        <h2>A little wish for you</h2>
+        <p>May every warm light on this little page remind you how deeply loved you are.</p>
+      </div>
+      <button class="next-button" type="button" data-next="3" aria-label="Back to gifts"></button>
+      <button class="sound-button" type="button" aria-label="Toggle sound">
+        <span class="sound-wave"></span>
+      </button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
