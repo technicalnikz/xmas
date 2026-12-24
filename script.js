@@ -16,6 +16,8 @@ const statusMessage = document.querySelector("#app-status");
 const soundToggle = document.querySelector("#sound-toggle");
 const backgroundAudio = document.querySelector("#background-audio");
 const dedicatedAudio = document.querySelector("#dedicated-audio");
+const spotifyPlayer = document.querySelector("#spotify-player");
+const nativePlayer = document.querySelector("#native-player");
 const openedGifts = new Set();
 
 if (AUDIO_FILES.background) backgroundAudio.src = AUDIO_FILES.background;
@@ -149,7 +151,10 @@ const playerLabel = document.querySelector("#player-label");
 const currentTimeLabel = document.querySelector("#current-time");
 const durationLabel = document.querySelector("#duration-time");
 
-if (AUDIO_FILES.dedicated) {
+const hasDedicatedFile = Boolean(AUDIO_FILES.dedicated);
+spotifyPlayer.hidden = hasDedicatedFile;
+nativePlayer.hidden = !hasDedicatedFile;
+if (hasDedicatedFile) {
   document.querySelector("#audio-help").hidden = true;
 }
 
