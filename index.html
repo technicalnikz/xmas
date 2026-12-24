@@ -3,71 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Warm Little Lights</title>
-  <meta name="description" content="Little moments, saved just for you." />
-  <meta property="og:title" content="Warm Little Lights" />
-  <meta property="og:description" content="Little moments, saved just for you." />
+  <meta name="theme-color" content="#4a090b" />
+  <meta name="description" content="Little holiday moments, saved just for you." />
+  <meta property="og:title" content="Warm Lights, Shared Nights" />
+  <meta property="og:description" content="A little Christmas keepsake made with love." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://technicalnikz.github.io/xmas/og-image.png" />
+  <title>Warm Lights, Shared Nights</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="card" id="card">
-    <div class="ornaments" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
+  <main class="keepsake" id="keepsake">
+    <div class="background-art" aria-hidden="true">
+      <div class="string-lights"></div>
+      <div class="ribbon ribbon-one"></div>
+      <div class="ribbon ribbon-two"></div>
+      <div class="vignette"></div>
+    </div>
 
-    <section class="page active" id="page-1">
-      <div class="hero-copy intro">
-        <h1>Warm Little Lights</h1>
-        <p class="subtitle">Little moments, saved just for you</p>
-      </div>
-      <button class="next-button cta-btn" type="button" data-next="2" aria-label="Open a moment">Open a moment</button>
-      <button id="sound-toggle" class="sound-button icon-btn" type="button" aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">
-        <span class="sound-wave"></span>
-      </button>
-    </section>
+    <button id="sound-toggle" class="sound-toggle icon-btn" type="button"
+      aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">
+      <span class="sound-icon" aria-hidden="true">♫</span>
+    </button>
+    <audio id="background-audio" loop preload="none"></audio>
+    <audio id="dedicated-audio" preload="metadata"></audio>
 
-    <section class="page" id="page-2">
-      <div class="letter-page">
-        <h2 class="letter-mark">A</h2>
-        <div class="polaroid"></div>
-      </div>
-      <button class="next-button" type="button" data-next="3" aria-label="Open next page"></button>
-      <button class="sound-button icon-btn" type="button" aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">
-        <span class="sound-wave"></span>
-      </button>
-    </section>
-
-    <section class="page" id="page-3">
-      <div class="hero-copy">
-        <h1>Merry Christmas, My Love</h1>
+    <section class="screen active" id="landing-screen" aria-labelledby="landing-title">
+      <div class="screen-content landing-content">
+        <p class="eyebrow">a little christmas keepsake</p>
+        <h1 id="landing-title" class="script-title">Warm Lights,<br class="mobile-break"> Shared Nights</h1>
         <p class="subtitle">Little holiday moments, saved just for you</p>
+        <div class="landing-actions">
+          <button class="button button-gold" id="start-button" type="button">Start</button>
+          <span class="sound-hint">A little music makes it warmer</span>
+        </div>
       </div>
-      <div class="gifts" role="group" aria-label="Choose a gift">
-        <button class="gift gift-one" type="button" aria-label="Open first gift"><span class="gift-box"></span></button>
-        <button class="gift gift-two" type="button" aria-label="Open second gift"><span class="gift-box"></span></button>
-        <button class="gift gift-three" type="button" aria-label="Open third gift"><span class="gift-box"></span></button>
-      </div>
-      <button class="choose-button" type="button">Pick one to get started</button>
-      <button class="sound-button icon-btn" type="button" aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">
-        <span class="sound-wave"></span>
-      </button>
+      <p class="bottom-note">made with love, just for you <span aria-hidden="true">♥</span></p>
     </section>
 
-    <section class="page" id="page-4">
-      <div class="reveal-card">
-        <span class="seal">♥</span>
-        <h2>A little wish for you</h2>
-        <p>May every warm light on this little page remind you how deeply loved you are.</p>
+    <section class="screen" id="readiness-screen" aria-labelledby="readiness-title" hidden>
+      <div class="screen-content prompt-card">
+        <span class="tiny-star" aria-hidden="true">✦</span>
+        <p class="eyebrow">before we begin...</p>
+        <h2 id="readiness-title" class="script-title">Surprise Incoming!</h2>
+        <p class="subtitle">are you ready?</p>
+        <div class="button-row">
+          <button class="button button-gold" id="ready-button" type="button">Yes</button>
+          <button class="button button-quiet" id="not-yet-button" type="button">Not Yet</button>
+        </div>
+        <p class="gentle-message" id="readiness-message" aria-live="polite"></p>
       </div>
-      <button class="next-button" type="button" data-next="3" aria-label="Back to gifts"></button>
-      <button class="sound-button icon-btn" type="button" aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">
-        <span class="sound-wave"></span>
-      </button>
     </section>
+
+    <section class="screen" id="transition-screen" aria-labelledby="transition-title" hidden>
+      <div class="screen-content prompt-card">
+        <span class="tiny-star" aria-hidden="true">✧</span>
+        <p class="eyebrow">your little surprise is waiting</p>
+        <h2 id="transition-title" class="script-title">Let's Go!</h2>
+        <p class="subtitle">tap continue to proceed</p>
+        <button class="button button-gold" id="continue-to-gifts" type="button">continue</button>
+      </div>
+    </section>
+
+    <section class="screen hub-screen" id="hub-screen" aria-labelledby="hub-title" hidden>
+      <div class="screen-content hub-content">
+        <p class="eyebrow">three little things, all from my heart</p>
+        <h2 id="hub-title" class="script-title">Merry Christmas, My Love!</h2>
+        <p class="subtitle">Little holiday moments saved just for you</p>
+        <div class="gift-grid" role="group" aria-label="Choose a Christmas gift">
+          <button class="gift-choice" type="button" data-gift="letter" aria-label="Open Gift 1, a love letter">
+            <span class="gift-illustration" aria-hidden="true"><span class="gift-lid"></span><span class="gift-body"></span><span class="gift-ribbon"></span><span class="gift-bow"></span></span>
+            <span class="gift-label">A letter for you</span><span class="opened-badge" aria-hidden="true">opened</span>
+          </button>
+          <button class="gift-choice" type="button" data-gift="flowers" aria-label="Open Gift 2, flowers and memories">
+            <span class="gift-illustration" aria-hidden="true"><span class="gift-lid"></span><span class="gift-body"></span><span class="gift-ribbon"></span><span class="gift-bow"></span></span>
+            <span class="gift-label">Flowers & memories</span><span class="opened-badge" aria-hidden="true">opened</span>
+          </button>
+          <button class="gift-choice" type="button" data-gift="song" aria-label="Open Gift 3, a song for you">
+            <span class="gift-illustration" aria-hidden="true"><span class="gift-lid"></span><span class="gift-body"></span><span class="gift-ribbon"></span><span class="gift-bow"></span></span>
+            <span class="gift-label">Our song</span><span class="opened-badge" aria-hidden="true">opened</span>
+          </button>
+        </div>
+        <p class="hub-prompt">Pick one to get started</p>
+        <p class="visually-hidden" id="gift-progress" aria-live="polite">No gifts opened yet.</p>
+      </div>
+    </section>
+
+    <section class="screen detail-screen" id="letter-screen" aria-labelledby="letter-title" hidden>
+      <div class="screen-content detail-content">
+        <p class="eyebrow">gift one · from the heart</p>
+        <h2 id="letter-title" class="script-title">A letter, just for you</h2>
+        <div class="envelope-wrap" id="envelope-wrap">
+          <button class="envelope" id="envelope-button" type="button" aria-label="Open the envelope">
+            <span class="envelope-letter" aria-hidden="true">For you<br>with love</span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-front" aria-hidden="true"></span>
+          </button>
+          <p class="hint" id="envelope-hint">tap the envelope to open</p>
+        </div>
+        <article class="letter-view" id="letter-view" hidden>
+          <h3 class="letter-heading">Merry Christmas, My Love!</h3>
+          <div class="letter-layout">
+            <div class="memory-frame letter-photo" data-photo-slot="letter" role="img" aria-label="Photo placeholder for a favorite picture">
+              <span class="holly holly-top" aria-hidden="true">✿</span>
+              <span class="photo-placeholder">your favorite<br>photo goes here</span>
+              <span class="holly holly-bottom" aria-hidden="true">✿</span>
+            </div>
+            <div class="letter-copy">
+              <p>My love,</p>
+              <p>Even with all the miles between us, you make every day feel a little closer to home. I carry you with me in the quiet moments, in every twinkling light, and in the warmth of this season.</p>
+              <p>I treasure our late-night calls, the sleepy laughter, and all the little stories we share before saying goodnight. Distance can never make what we have feel small. You are in every plan I look forward to and every wish I make beneath the Christmas lights.</p>
+              <p>Until we're together again, imagine this letter as the longest, coziest hug. Thank you for being my favorite person and my sweetest home.</p>
+              <p class="letter-signoff">I love you endlessly.<br>Forever yours.</p>
+            </div>
+          </div>
+          <div class="letter-footer">
+            <span class="snowman" aria-label="A little snowman">⛄</span>
+            <button class="vinyl vinyl-small" id="letter-music-button" type="button" aria-label="Play the music" aria-pressed="false">
+              <span class="vinyl-center"></span><span class="vinyl-caption">Tap to play<br>the music!</span>
+            </button>
+          </div>
+        </article>
+        <button class="button button-quiet return-button" type="button" data-return>return</button>
+      </div>
+    </section>
+
+    <section class="screen detail-screen" id="flowers-screen" aria-labelledby="flowers-title" hidden>
+      <div class="screen-content detail-content">
+        <p class="eyebrow">gift two · gathered just for you</p>
+        <h2 id="flowers-title" class="script-title">Flowers for you!</h2>
+        <div class="bouquet" role="img" aria-label="A bouquet of red roses, baby's breath, and greenery wrapped in kraft paper">
+          <span class="rose rose-one"></span><span class="rose rose-two"></span><span class="rose rose-three"></span><span class="rose rose-four"></span><span class="rose rose-five"></span>
+          <span class="baby baby-one">✧</span><span class="baby baby-two">✧</span><span class="baby baby-three">✧</span><span class="baby baby-four">✧</span>
+          <span class="bouquet-leaves"></span><span class="bouquet-wrap"></span><span class="bouquet-ribbon"></span>
+        </div>
+        <p class="personal-note" id="flower-note">A little bouquet for the girl who makes every season brighter. If I could, I'd bring you these myself, with a hug that lasts all evening.</p>
+        <button class="button button-gold" id="show-collage" type="button">continue</button>
+        <article class="collage-view" id="collage-view" hidden>
+          <h3 class="collage-title">Our little moments</h3>
+          <div class="collage-grid">
+            <div class="polaroid-frame photo-tall" data-photo-slot="memoryOne"><span class="photo-placeholder">a favorite<br>little moment</span><span class="frame-caption">the days I keep</span><span class="floral-corner">✿</span></div>
+            <div class="polaroid-frame photo-wide" data-photo-slot="memoryTwo"><span class="photo-placeholder">a place we'd<br>love to go</span><span class="frame-caption">somewhere, together</span><span class="holly-corner">❧</span></div>
+            <div class="note-card"><span aria-hidden="true">♥</span><p>My favorite place<br>will always be<br>beside you.</p></div>
+            <div class="polaroid-frame photo-small" data-photo-slot="memoryThree"><span class="photo-placeholder">your smile<br>right here</span><span class="frame-caption">my favorite view</span></div>
+          </div>
+          <div class="collage-bouquet" aria-hidden="true">💐</div>
+        </article>
+        <button class="button button-quiet return-button" type="button" data-return>return</button>
+      </div>
+    </section>
+
+    <section class="screen detail-screen song-screen" id="song-screen" aria-labelledby="song-title" hidden>
+      <div class="screen-content detail-content">
+        <p class="eyebrow">gift three · a song for you</p>
+        <h2 id="song-title" class="script-title">The one and only song I dedicate for you!</h2>
+        <p class="personal-note">For all the nights we miss each other and every morning we find our way back. This one's yours, always.</p>
+        <div class="song-scene">
+          <div class="vinyl record-large" id="dedicated-vinyl" aria-hidden="true"><span class="vinyl-center"></span></div>
+          <div class="player-card">
+            <p class="player-kicker">a little dedication</p>
+            <h3 id="track-title">Your song goes here</h3>
+            <p class="track-subtitle">A song that always brings me back to you</p>
+            <div class="progress-track" id="progress-track" role="slider" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+            <div class="time-row"><span id="current-time">0:00</span><span id="duration-time">0:00</span></div>
+            <button class="player-button" id="dedicated-play" type="button" aria-label="Play dedicated song" aria-pressed="false">
+              <span id="player-icon" aria-hidden="true">▶</span><span id="player-label">Play</span>
+            </button>
+            <p class="audio-help" id="audio-help">Add your own MP3 in the audio settings in script.js to play your dedication.</p>
+          </div>
+        </div>
+        <button class="button button-quiet return-button" type="button" data-return>return</button>
+      </div>
+    </section>
+
+    <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
   </main>
   <script src="script.js"></script>
 </body>
